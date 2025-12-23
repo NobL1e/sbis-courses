@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корпоративные курсы СБИС - Главная</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    
+    <!-- Anime.js для анимации -->
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    
+    <style>
+        :root {
+            --copper-primary: #b87333;
+            --copper-secondary: #d2691e;
+            --copper-light: #ed9121;
+            --copper-dark: #8b4513;
+            --copper-glow: #ff7f50;
+            --purple-glow: #9333ea;
+            --purple-neon: #a855f7;
+            --dark-bg: #0a0a0f;
+            --dark-card: #121218;
+            --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1a1f 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Copper Circuit Background */
+        .circuit-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(184, 115, 51, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(147, 51, 234, 0.05) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 48%, rgba(184, 115, 51, 0.1) 49%, rgba(184, 115, 51, 0.1) 51%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(147, 51, 234, 0.1) 49%, rgba(147, 51, 234, 0.1) 51%, transparent 52%);
+            background-size: 100% 100%, 100% 100%, 50px 50px, 50px 50px;
+            animation: circuitMove 20s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes circuitMove {
+            0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+            100% { background-position: 100px 100px, -100px -100px, 100px 100px, -100px -100px; }
+        }
+
+        /* Copper Border Effects */
+        .copper-border {
+            position: relative;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            background: linear-gradient(var(--dark-card), var(--dark-card)) padding-box,
+                        linear-gradient(45deg, var(--copper-primary), var(--purple-glow), var(--copper-primary)) border-box;
+            animation: borderGlow 3s ease-in-out infinite;
+            box-shadow: 
+                0 0 20px rgba(184, 115, 51, 0.2),
+                0 0 40px rgba(147, 51, 234, 0.1),
+                inset 0 0 20px rgba(184, 115, 51, 0.1);
+        }
+
+        .copper-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                var(--copper-primary), 
+                var(--purple-glow),
+                var(--copper-primary));
+            border-radius: 17px;
+            z-index: -1;
+            filter: blur(10px);
+            opacity: 0.5;
+            animation: borderGlow 3s ease-in-out infinite reverse;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% {
+                background-image: linear-gradient(var(--dark-card), var(--dark-card)) padding-box,
+                                linear-gradient(45deg, var(--copper-primary), var(--purple-glow), var(--copper-primary)) border-box;
+            }
+            50% {
+                background-image: linear-gradient(var(--dark-card), var(--dark-card)) padding-box,
+                                linear-gradient(45deg, var(--purple-glow), var(--copper-light), var(--purple-glow)) border-box;
+            }
+        }
+
+        /* Header */
+        .header {
+            padding: 2rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, 
+                rgba(184, 115, 51, 0.9) 0%, 
+                rgba(147, 51, 234, 0.9) 100%);
+            color: white;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            border-bottom: 1px solid var(--copper-primary);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.1) 49%, rgba(255,255,255,0.1) 51%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(255,255,255,0.1) 49%, rgba(255,255,255,0.1) 51%, transparent 52%);
+            background-size: 50px 50px, 50px 50px;
+            animation: headerGrid 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes headerGrid {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 100px 100px, -100px -100px; }
+        }
+
+        .header__title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #fff, var(--purple-neon));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+        }
+
+        .header__tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--copper-primary);
+            border-radius: 50px;
+            background: rgba(26, 26, 31, 0.8);
+            color: var(--copper-light);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(184, 115, 51, 0.3), 
+                transparent);
+            transition: all 0.6s ease;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, 
+                rgba(184, 115, 51, 0.2) 0%, 
+                rgba(147, 51, 234, 0.2) 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 
+                0 5px 20px rgba(184, 115, 51, 0.3),
+                0 0 15px rgba(147, 51, 234, 0.2);
+            border-color: var(--purple-neon);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, 
+                var(--copper-primary) 0%, 
+                var(--purple-glow) 100%);
+            color: white;
+            border-color: var(--purple-neon);
+            box-shadow: 
+                0 0 20px rgba(184, 115, 51, 0.5),
+                0 0 30px rgba(147, 51, 234, 0.3);
+        }
+
+        /* Geometrical Birds Container */
+        .geometrical-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+
+        /* Birds SVG */
+        .birds {
+            flex-shrink: 1;
+            height: auto;
+            max-width: 600px;
+            width: 100%;
+            filter: 
+                drop-shadow(0 0 10px rgba(184, 115, 51, 0.3))
+                drop-shadow(0 0 20px rgba(147, 51, 234, 0.2));
+        }
+
+        .birds circle {
+            fill: var(--copper-light);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 5px rgba(184, 115, 51, 0.5));
+        }
+
+        .birds path {
+            pointer-events: none;
+            transition: all 0.5s ease;
+            transform-origin: center;
+            filter: drop-shadow(0 0 2px var(--purple-neon));
+        }
+
+        .box {
+            fill: rgba(26, 26, 31, 0.8);
+            cursor: pointer;
+            stroke: var(--copper-primary);
+            stroke-width: 1;
+            transition: all 0.3s ease;
+            rx: 4;
+            ry: 4;
+        }
+
+        .box:hover {
+            fill: rgba(184, 115, 51, 0.2);
+            stroke-width: 2;
+            stroke: var(--purple-neon);
+            filter: drop-shadow(0 0 5px var(--purple-neon));
+        }
+
+        .box.active {
+            fill: linear-gradient(135deg, var(--copper-primary), var(--purple-glow));
+            stroke: var(--purple-neon);
+            stroke-width: 2;
+            filter: 
+                drop-shadow(0 0 5px var(--copper-primary))
+                drop-shadow(0 0 10px var(--purple-neon));
+        }
+
+        /* Course Text */
+        .course-text {
+            box-sizing: border-box;
+            flex-shrink: 0;
+            line-height: 1.6;
+            padding: 2rem;
+            background: rgba(26, 26, 31, 0.8);
+            border-radius: 20px;
+            border: 1px solid rgba(184, 115, 51, 0.3);
+            width: 450px;
+            position: relative;
+            overflow: hidden;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .course-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--copper-primary), var(--purple-glow));
+            animation: scanLine 3s linear infinite;
+        }
+
+        @keyframes scanLine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .course-text__title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--copper-light), var(--purple-neon));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .course-text__body {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .course-text__features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-primary);
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            background: rgba(184, 115, 51, 0.1);
+            transform: translateX(5px);
+        }
+
+        .feature i {
+            color: var(--purple-neon);
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px var(--purple-neon);
+        }
+
+        .course-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, var(--copper-primary), var(--purple-glow));
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 4px 15px rgba(184, 115, 51, 0.4),
+                0 0 20px rgba(147, 51, 234, 0.2);
+        }
+
+        .course-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            transition: all 0.6s ease;
+        }
+
+        .course-btn:hover::before {
+            left: 100%;
+        }
+
+        .course-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 6px 20px rgba(184, 115, 51, 0.6),
+                0 0 30px rgba(147, 51, 234, 0.3);
+            background: linear-gradient(135deg, var(--copper-light), var(--purple-neon));
+        }
+
+        /* Courses Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .course-card {
+            background: rgba(26, 26, 31, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(184, 115, 51, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--copper-primary), var(--purple-glow));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .course-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 10px 30px rgba(184, 115, 51, 0.3),
+                0 0 40px rgba(147, 51, 234, 0.2);
+            border-color: var(--purple-neon);
+        }
+
+        .course-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--copper-primary), var(--purple-glow));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 
+                0 5px 15px rgba(184, 115, 51, 0.4),
+                0 0 20px rgba(147, 51, 234, 0.2);
+        }
+
+        .course-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            background: linear-gradient(45deg, var(--copper-light), var(--text-primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .course-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(184, 115, 51, 0.2);
+            padding-top: 1rem;
+        }
+
+        /* Keys Navigation */
+        .keys {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(26, 26, 31, 0.9);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--copper-primary);
+            z-index: 100;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 5px 20px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(184, 115, 51, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .keys {
+                display: none;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(184, 115, 51, 0.3);
+            background: rgba(26, 26, 31, 0.8);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(184, 115, 51, 0.2);
+            color: var(--copper-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(184, 115, 51, 0.3);
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--copper-primary), var(--purple-glow));
+            color: white;
+            transform: translateY(-2px) scale(1.1);
+            box-shadow: 
+                0 5px 15px rgba(184, 115, 51, 0.4),
+                0 0 20px rgba(147, 51, 234, 0.2);
+            border-color: var(--purple-neon);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, 
+                rgba(184, 115, 51, 0.8) 0%, 
+                rgba(147, 51, 234, 0.8) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.1) 49%, rgba(255,255,255,0.1) 51%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(255,255,255,0.1) 49%, rgba(255,255,255,0.1) 51%, transparent 52%);
+            background-size: 50px 50px, 50px 50px;
+            animation: headerGrid 20s linear infinite;
+            pointer-events: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .stat-item p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header__title {
+                font-size: 2.5rem;
+            }
+            
+            .course-text {
+                width: 100%;
+            }
+            
+            .course-text__title {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        /* Purple Neon Glow */
+        .purple-glow {
+            box-shadow: 
+                0 0 10px var(--purple-neon),
+                0 0 20px var(--purple-neon),
+                0 0 40px var(--purple-glow);
+        }
+
+        /* Copper Spark Animation */
+        .copper-spark {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--copper-light);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 5px var(--purple-neon));
+        }
+
+        @keyframes sparkFloat {
+            0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
+            50% { opacity: 1; transform: translateY(-10px) scale(1.2); }
+        }
+
+        /* Scan Line Effect */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--purple-neon),
+                transparent);
+            animation: scanLine 2s linear infinite;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(184, 115, 51, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, 
+                var(--copper-primary), 
+                var(--purple-glow));
+            border-radius: 10px;
+            border: 2px solid var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, 
+                var(--copper-light), 
+                var(--purple-neon));
+        }
+    </style>
+</head>
+<body>
+    <!-- Circuit Background -->
+    <div class="circuit-bg"></div>
+
+    <!-- Copper Sparks -->
+    <div class="copper-spark" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+    <div class="copper-spark" style="top: 40%; right: 15%; animation-delay: 0.5s;"></div>
+    <div class="copper-spark" style="bottom: 30%; left: 20%; animation-delay: 1s;"></div>
+    <div class="copper-spark" style="bottom: 10%; right: 10%; animation-delay: 1.5s;"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="scan-line"></div>
+        <div class="header__title">СБИС Курсы</div>
+        <div class="header__tagline">Технологичное обучение</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn active" onclick="goToPage('home')">
+                <i class="bi bi-house"></i>Главная
+            </button>
+            <button class="nav-btn" onclick="goToPage('courses')">
+                <i class="bi bi-book"></i>Все курсы
+            </button>
+            <button class="nav-btn" onclick="goToPage('personal')">
+                <i class="bi bi-person-circle"></i>Личный кабинет
+            </button>
+            <button class="nav-btn" onclick="goToPage('tests')">
+                <i class="bi bi-question-circle"></i>Тестирование
+            </button>
+        </div>
+
+        <!-- Geometrical Birds Section -->
+        <div class="geometrical-section">
+            <div class="container">
+                <!-- SVG Birds -->
+                <div class="copper-border" style="padding: 2px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500" preserveAspectRatio="xMinYMin" class="birds">
+                        <!-- Navigation boxes -->
+                        <rect onclick="goToCourse(0)" class="box active" x="45" y="15" width="30" height="30"></rect>
+                        <circle cx="60" cy="30" r="5"></circle>
+                        
+                        <rect onclick="goToCourse(1)" class="box" x="75" y="15" width="30" height="30"></rect>
+                        <circle cx="90" cy="30" r="5"></circle>
+                        
+                        <rect onclick="goToCourse(2)" class="box" x="105" y="15" width="30" height="30"></rect>
+                        <circle cx="120" cy="30" r="5"></circle>
+                        
+                        <rect onclick="goToCourse(3)" class="box" x="135" y="15" width="30" height="30"></rect>
+                        <circle cx="150" cy="30" r="5"></circle>
+                        
+                        <rect onclick="goToCourse(4)" class="box" x="165" y="15" width="30" height="30"></rect>
+                        <circle cx="180" cy="30" r="5"></circle>
+                        
+                        <!-- Geometrical Bird Paths will be inserted here by JavaScript -->
+                    </svg>
+                </div>
+
+                <!-- Course Description -->
+                <div class="course-text copper-border fade-in">
+                    <div class="scan-line"></div>
+                    <div class="course-text__title" id="courseTitle">Электронная подпись</div>
+                    <div class="course-text__body" id="courseDescription">
+                        Освойте работу с электронной подписью в системе СБИС. Изучите виды ЭП, их юридическую силу и применение в документообороте.
+                    </div>
+                    
+                    <div class="course-text__features">
+                        <div class="feature">
+                            <i class="bi bi-clock"></i>
+                            <span>Продолжительность: <strong id="courseDuration" style="color: var(--purple-neon);">4 часа</strong></span>
+                        </div>
+                        <div class="feature">
+                            <i class="bi bi-people"></i>
+                            <span>Целевая аудитория: <strong id="courseAudience" style="color: var(--purple-neon);">Все сотрудники</strong></span>
+                        </div>
+                        <div class="feature">
+                            <i class="bi bi-star"></i>
+                            <span>Сложность: <strong id="courseDifficulty" style="color: var(--purple-neon);">Начальный уровень</strong></span>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="course-btn" id="courseLink">
+                        <i class="bi bi-play-circle me-2"></i>
+                        Начать обучение
+                    </a>
+                </div>
+            </div>
+
+            <!-- Course Navigation Instructions -->
+            <div style="text-align: center; color: var(--text-secondary); margin-top: 1rem;">
+                <small>Используйте цифры 1-5 для переключения курсов или кликайте на квадраты</small>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section fade-in">
+            <div class="scan-line"></div>
+            <h2 style="margin-bottom: 1rem;">Наши достижения</h2>
+            <p style="opacity: 0.9; max-width: 600px; margin: 0 auto 2rem;">Более 1000 сотрудников прошли обучение на нашей платформе</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>15+</h3>
+                    <p>Курсов</p>
+                </div>
+                <div class="stat-item">
+                    <h3>94%</h3>
+                    <p>Успешной сдачи</p>
+                </div>
+                <div class="stat-item">
+                    <h3>1000+</h3>
+                    <p>Сотрудников</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Доступ</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Courses -->
+        <div style="margin: 4rem 0;">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--text-primary);">
+                <span style="background: linear-gradient(45deg, var(--copper-light), var(--purple-neon)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                    Популярные курсы
+                </span>
+            </h2>
+            
+            <div class="courses-grid">
+                <div class="course-card fade-in" onclick="goToCourse(0)">
+                    <div class="scan-line"></div>
+                    <div class="course-icon">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <h3>Электронная подпись</h3>
+                    <p>Основы работы с электронной подписью в системе СБИС</p>
+                    <div class="course-meta">
+                        <span><i class="bi bi-clock" style="color: var(--purple-neon);"></i> 4 часа</span>
+                        <span><i class="bi bi-bar-chart" style="color: var(--purple-neon);"></i> Начальный</span>
+                    </div>
+                </div>
+                
+                <div class="course-card fade-in" onclick="goToCourse(1)">
+                    <div class="scan-line"></div>
+                    <div class="course-icon">
+                        <i class="bi bi-file-text"></i>
+                    </div>
+                    <h3>Первичные документы</h3>
+                    <p>Оформление и ведение первичной документации в СБИС</p>
+                    <div class="course-meta">
+                        <span><i class="bi bi-clock" style="color: var(--purple-neon);"></i> 6 часов</span>
+                        <span><i class="bi bi-bar-chart" style="color: var(--purple-neon);"></i> Средний</span>
+                    </div>
+                </div>
+                
+                <div class="course-card fade-in" onclick="goToCourse(2)">
+                    <div class="scan-line"></div>
+                    <div class="course-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h3>CRM система</h3>
+                    <p>Управление взаимоотношениями с клиентами в СБИС</p>
+                    <div class="course-meta">
+                        <span><i class="bi bi-clock" style="color: var(--purple-neon);"></i> 8 часов</span>
+                        <span><i class="bi bi-bar-chart" style="color: var(--purple-neon);"></i> Продвинутый</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keys Navigation -->
+    <div class="keys copper-border">
+        <svg width="182" height="35" viewBox="0 0 104 20">
+            <!-- Left Arrow Key -->
+            <path d="M3.5.5h13c1.662 0 3 1.338 3 3v13c0 1.662-1.338 3-3 3h-13c-1.662 0-3-1.338-3-3v-13c0-1.662 1.338-3 3-3z" 
+                  fill="none" stroke="var(--copper-primary)"/>
+            <path fill="var(--copper-light)" d="M9.82 7.61v.695h.695V7.61H9.82zm.645-2.392V3.843H9.87v1.375l.157 1.943h.28l.158-1.942z"/>
+            
+            <!-- Number Keys -->
+            <path d="M39.5.5h13c1.662 0 3 1.338 3 3v13c0 1.662-1.338 3-3 3h-13c-1.662 0-3-1.338-3-3v-13c0-1.662 1.338-3 3-3z" 
+                  fill="none" stroke="var(--purple-neon)"/>
+            <path fill="var(--purple-neon)" d="M44.09 5.13q0-.144.018-.3.018-.162.075-.294.062-.137.168-.225.108-.092.283-.092.18 0 .28.093.107.09.163.226.057.132.07.294.018.156.018.294 0 .144-.02.306-.018.163-.08.3-.056.13-.163.22-.105.086-.286.086-.175 0-.28-.087-.1-.095-.158-.226-.056-.138-.075-.294-.01-.162-.01-.3zm-.47.013q0 .256.05.48.056.226.175.395.12.168.313.268.193.094.475.094.275 0 .462-.106.188-.106.306-.275.126-.176.176-.4.057-.232.057-.476 0-.256-.05-.48-.044-.233-.163-.4-.112-.17-.306-.27-.188-.1-.48-.1-.29 0-.483.106-.192.1-.31.275-.12.175-.17.406-.05.226-.05.483z"/>
+            
+            <!-- 2,3,4 Numbers -->
+            <path fill="var(--purple-neon)" d="M24 12.666V14h1.334v-1.334H24zM27.333 12.666V14h1.334v-1.334h-1.334zM30.666 12.666V14H32v-1.334h-1.334z"/>
+            
+            <!-- Right Arrow Key -->
+            <path d="M63.5.5h13c1.662 0 3 1.338 3 3v13c0 1.662-1.338 3-3 3h-13c-1.662 0-3-1.338-3-3v-13c0-1.662 1.338-3 3-3z" 
+                  fill="none" stroke="var(--copper-primary)"/>
+            <path d="M72.5 10v4l-5-2z" fill="var(--copper-light)"/>
+            
+            <!-- Space Key -->
+            <path d="M100.5.5h-13c-1.662 0-3 1.338-3 3v13c0 1.662 1.338 3 3 3h13c1.662 0 3-1.338 3-3v-13c0-1.662-1.338-3-3-3z" 
+                  fill="none" stroke="var(--purple-neon)"/>
+        </svg>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2024 СБИС Корпоративные курсы. Все права защищены.</p>
+        <p style="color: var(--copper-light); margin: 0.5rem 0; text-shadow: 0 0 10px rgba(184, 115, 51, 0.5);">
+            Технологичный интерфейс обучения
+        </p>
+        
+        <div class="social-icons">
+            <a href="#" class="social-icon" title="Twitter">
+                <i class="bi bi-twitter"></i>
+            </a>
+            <a href="#" class="social-icon" title="GitHub">
+                <i class="bi bi-github"></i>
+            </a>
+            <a href="#" class="social-icon" title="Telegram">
+                <i class="bi bi-telegram"></i>
+            </a>
+            <a href="#" class="social-icon" title="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Курсы данных
+        const courses = [
+            {
+                title: "Электронная подпись",
+                description: "Освойте работу с электронной подписью в системе СБИС. Изучите виды ЭП, их юридическую силу и применение в документообороте.",
+                duration: "4 часа",
+                audience: "Все сотрудники",
+                difficulty: "Начальный уровень",
+                link: "#"
+            },
+            {
+                title: "Первичные документы",
+                description: "Научитесь правильно оформлять и вести первичную документацию в системе СБИС. Включает работу с накладными, счетами и актами.",
+                duration: "6 часов",
+                audience: "Бухгалтеры, экономисты",
+                difficulty: "Средний уровень",
+                link: "#"
+            },
+            {
+                title: "CRM система",
+                description: "Освойте инструменты управления взаимоотношениями с клиентами в СБИС. Работа с клиентской базой, историями взаимодействий.",
+                duration: "8 часов",
+                audience: "Менеджеры по продажам",
+                difficulty: "Продвинутый уровень",
+                link: "#"
+            },
+            {
+                title: "Финансовый учет",
+                description: "Комплексный курс по финансовому учету в СБИС. Включает бюджетирование, отчетность и анализ финансовых показателей.",
+                duration: "10 часов",
+                audience: "Финансовые директора",
+                difficulty: "Экспертный уровень",
+                link: "#"
+            },
+            {
+                title: "Автоматизация бизнеса",
+                description: "Изучите возможности автоматизации бизнес-процессов в СБИС. Оптимизация рабочих процессов и повышение эффективности.",
+                duration: "12 часов",
+                audience: "Руководители отделов",
+                difficulty: "Продвинутый уровень",
+                link: "#"
+            }
+        ];
+
+        // Геометрические птицы SVG пути с медными и фиолетовыми цветами
+        const birds = [
+            // Bird 1 - Электронная подпись
+            [
+                {id: 'path1', d: 'm 495.67653,93.719633 7.65012,-19.67631 31.441,11.23795 z', fill: '#b87333'},
+                {id: 'path2', d: 'm 495.62423,93.867573 7.70242,-19.82425 -9.59645,-19.31917 z', fill: '#8b4513'},
+                {id: 'path3', d: 'm 496.00304,93.993843 -2.26694,-39.3102 -22.76178,20.4497 z', fill: '#d2691e'},
+                {id: 'path4', d: 'm 452.43161,51.136693 41.43076,3.79949 -22.13044,20.70223 z', fill: '#ed9121'},
+                {id: 'path5', d: 'm 451.92654,51.389233 42.44091,3.54695 -29.95913,-18.18864 z', fill: '#ff7f50'},
+                {id: 'path6', d: 'm 452.68415,50.884153 -33.69934,-13.12056 46.18112,-1.26859 z', fill: '#9333ea'},
+                {id: 'path7', d: 'm 452.43161,51.136693 -33.57306,14.15356 52.87338,10.34816 z', fill: '#a855f7'},
+                {id: 'path8', d: 'm 484.35602,121.61278 -66.02049,-56.827607 53.3964,10.34817 z', fill: '#c084fc'},
+                {id: 'path9', d: 'm 483.99888,119.82707 12.13633,-25.494927 -25.16089,-19.1988 z', fill: '#d8b4fe'},
+                {id: 'path10', d: 'm 464.88829,67.565263 6.26487,3.42068 -6.62908,4.43955 z', fill: '#4c1d95'}
+            ],
+            // Bird 2 - Первичные документы
+            [
+                {id: 'path1', d: 'm 439.66868,103.73835 37.57052,-12.003657 -25.65263,-23.5609 z', fill: '#9333ea'},
+                {id: 'path2', d: 'm 440.74012,104.09548 -30.64378,-29.860787 41.6688,-6.06091 z', fill: '#a855f7'},
+                {id: 'path3', d: 'm 410.75154,74.322373 23.00942,-28.19338 18.46594,22.17106 z', fill: '#c084fc'},
+                {id: 'path4', d: 'm 434.69933,46.490883 -31.71738,-5.68686 7.89251,33.83614 z', fill: '#d8b4fe'},
+                {id: 'path5', d: 'm 403.3846,40.682503 -41.8189,5.42482 49.5613,28.78538 z', fill: '#b87333'},
+                {id: 'path6', d: 'm 336.90579,72.058503 74.15738,1.82801 -49.68618,-28.54077 z', fill: '#d2691e'},
+                {id: 'path7', d: 'm 337.08436,71.701363 73.97881,2.18515 -37.05927,13.88564 z', fill: '#ed9121'},
+                {id: 'path8', d: 'm 406.31045,97.564853 4.75272,-23.67834 -39.21482,14.27342 z', fill: '#ff7f50'},
+                {id: 'path9', d: 'm 405.65744,96.955173 5.40573,-23.06866 30.66428,29.395067 z', fill: '#8b4513'},
+                {id: 'path10', d: 'm 409.44552,65.936313 -7.34745,3.40452 9.02893,5.55187 z', fill: '#4c1d95'}
+            ],
+            // Bird 3 - CRM система
+            [
+                {id: 'path1', d: 'm 537.04092,136.75167 -0.0694,-35.03304 37.21961,17.59542 z', fill: '#b87333'},
+                {id: 'path2', d: 'm 537.74432,137.10337 1.68907,-35.38474 -53.4163,5.88627 z', fill: '#9333ea'},
+                {id: 'path3', d: 'm 540.64327,102.67931 -12.48931,-17.885005 -43.13163,23.059285 z', fill: '#a855f7'},
+                {id: 'path4', d: 'm 488.15445,74.852251 41.07961,10.336422 -43.21697,22.913597 z', fill: '#c084fc'},
+                {id: 'path5', d: 'm 488.75119,74.830921 -49.20095,14.226464 47.21293,19.790965 z', fill: '#d8b4fe'},
+                {id: 'path6', d: 'm 470.21769,133.23465 -29.424,-44.134605 46.96424,18.504855 z', fill: '#d2691e'},
+                {id: 'path7', d: 'm 468.81089,133.93805 48.50799,23.74375 -30.05834,-50.82298 z', fill: '#ed9121'},
+                {id: 'path8', d: 'm 538.09604,137.10336 -21.43789,19.87502 -30.39237,-49.62217 z', fill: '#ff7f50'},
+                {id: 'path9', d: 'm 538.09604,137.10336 -22.22663,19.48066 16.11753,22.51924 z', fill: '#8b4513'},
+                {id: 'path10', d: 'm 509.08275,108.9392 6.60071,2.41618 -7.1599,6.9432 z', fill: '#4c1d95'}
+            ],
+            // Bird 4 - Финансовый учет
+            [
+                {id: 'path1', d: 'm 509.45378,78.954395 -25.43143,-0.601737 6.27334,-22.048228 z', fill: '#9333ea'},
+                {id: 'path2', d: 'm 488.04051,76.862306 -10.19802,-18.476833 -0.0711,36.25707 z', fill: '#a855f7'},
+                {id: 'path3', d: 'm 487.8033,77.50262 -9.96081,-19.117147 14.02508,-19.911 z', fill: '#c084fc'},
+                {id: 'path4', d: 'm 463.05801,22.600693 14.78448,35.78478 14.82865,-19.55386 z', fill: '#b87333'},
+                {id: 'path5', d: 'm 463.59372,22.600693 14.24877,35.78478 -62.31421,-28.48243 z', fill: '#d2691e'},
+                {id: 'path6', d: 'm 420.66224,57.450953 57.18025,0.93452 -61.68286,-28.73497 z', fill: '#ed9121'},
+                {id: 'path7', d: 'm 420.66224,57.450953 -4.81786,-27.72856 -42.23743,56.87546 z', fill: '#ff7f50'},
+                {id: 'path8', d: 'm 420.66224,57.450953 57.55906,0.55571 -38.7019,29.60134 z', fill: '#8b4513'},
+                {id: 'path9', d: 'm 478.11467,94.574063 0.10663,-36.5674 -38.7019,29.60134 z', fill: '#4c1d95'},
+                {id: 'path10', d: 'm 483.54424,53.789153 -6.08055,4.47005 0.82031,-7.26923 z', fill: '#2e1065'}
+            ],
+            // Bird 5 - Автоматизация бизнеса
+            [
+                {id: 'path1', d: 'm 518.19146,91.33282 -9.72168,-7.142449 -39.94487,4.695503 z', fill: '#b87333'},
+                {id: 'path2', d: 'm 469.05399,88.753606 49.2036,2.513085 -49.95183,27.213119 z', fill: '#9333ea'},
+                {id: 'path3', d: 'm 469.80221,88.940659 -37.77691,6.441237 37.02869,24.033184 z', fill: '#a855f7'},
+                {id: 'path4', d: 'm 469.05399,89.127712 -37.21575,6.815344 15.14327,-18.989419 z', fill: '#c084fc'},
+                {id: 'path5', d: 'm 432.76534,74.350371 -0.55298,21.405632 15.14326,-18.802366 z', fill: '#d2691e'},
+                {id: 'path6', d: 'm 432.76534,74.163318 0.38229,21.031525 -32.18161,-9.075519 z', fill: '#ed9121'},
+                {id: 'path7', d: 'm 396.74125,119.36641 38.08987,4.82193 -33.64596,-37.991531 z', fill: '#ff7f50'},
+                {id: 'path8', d: 'm 432.76535,95.113462 2.62693,29.823098 -34.61332,-39.191353 z', fill: '#8b4513'},
+                {id: 'path9', d: 'm 432.39124,94.926408 2.43988,29.636052 33.66171,-5.33443 z', fill: '#4c1d95'},
+                {id: 'path10', d: 'm 438.00289,95.394047 -5.50996,-4.501463 4.94878,-2.154502 z', fill: '#2e1065'}
+            ]
+        ];
+
+        let currentCourse = 0;
+        let animationTimeout = null;
+
+        // Инициализация SVG
+        function initSVG() {
+            const svg = document.querySelector('.birds');
+            
+            // Удаляем старые пути (кроме навигационных квадратов и кругов)
+            const oldPaths = svg.querySelectorAll('path');
+            oldPaths.forEach(path => {
+                if (!path.classList.contains('box')) {
+                    path.remove();
+                }
+            });
+            
+            // Добавляем начальные пути для первого курса
+            birds[0].forEach(path => {
+                const newPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                newPath.setAttribute('id', path.id);
+                newPath.setAttribute('d', path.d);
+                newPath.setAttribute('style', `fill:${path.fill}; filter: drop-shadow(0 0 2px ${path.id.includes('purple') ? '#9333ea' : '#b87333'});`);
+                svg.appendChild(newPath);
+            });
+        }
+
+        // Переключение курса
+        function goToCourse(index) {
+            if (index === currentCourse) return;
+            
+            // Обновляем активный бокс
+            document.querySelectorAll('.box').forEach((box, i) => {
+                box.classList.remove('active');
+                if (i === index) box.classList.add('active');
+            });
+            
+            // Обновляем информацию о курсе
+            updateCourseInfo(index);
+            
+            // Анимируем переход птицы
+            animateBirdTransition(index);
+            
+            currentCourse = index;
+        }
+
+        // Обновление информации о курсе
+        function updateCourseInfo(index) {
+            const course = courses[index];
+            
+            document.getElementById('courseTitle').textContent = course.title;
+            document.getElementById('courseDescription').textContent = course.description;
+            document.getElementById('courseDuration').textContent = course.duration;
+            document.getElementById('courseAudience').textContent = course.audience;
+            document.getElementById('courseDifficulty').textContent = course.difficulty;
+            document.getElementById('courseLink').href = course.link;
+        }
+
+        // Анимация перехода птицы
+        function animateBirdTransition(newIndex) {
+            const svg = document.querySelector('.birds');
+            const oldBird = birds[currentCourse];
+            const newBird = birds[newIndex];
+            
+            // Удаляем старые пути (кроме навигационных)
+            const allPaths = svg.querySelectorAll('path');
+            allPaths.forEach(path => {
+                if (!path.classList.contains('box')) {
+                    anime({
+                        targets: path,
+                        opacity: [1, 0],
+                        scale: [1, 0.8],
+                        duration: 300,
+                        easing: 'easeInOutQuad',
+                        complete: function() {
+                            if (!path.classList.contains('box')) {
+                                path.remove();
+                            }
+                        }
+                    });
+                }
+            });
+            
+            // Анимация появления новой птицы
+            setTimeout(() => {
+                newBird.forEach((path, i) => {
+                    const newPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    newPath.setAttribute('id', path.id);
+                    newPath.setAttribute('d', path.d);
+                    newPath.setAttribute('fill', path.fill);
+                    newPath.style.opacity = '0';
+                    newPath.style.transformOrigin = 'center';
+                    newPath.style.filter = `drop-shadow(0 0 2px ${path.fill === '#9333ea' || path.fill === '#a855f7' ? '#9333ea' : '#b87333'})`;
+                    svg.appendChild(newPath);
+                    
+                    anime({
+                        targets: newPath,
+                        opacity: [0, 1],
+                        scale: [0.8, 1],
+                        duration: 400,
+                        delay: i * 50,
+                        easing: 'easeOutBack'
+                    });
+                });
+            }, 350);
+        }
+
+        // Автопереключение курсов
+        function startAutoRotation() {
+            if (animationTimeout) clearTimeout(animationTimeout);
+            
+            animationTimeout = setTimeout(() => {
+                const nextIndex = (currentCourse + 1) % courses.length;
+                goToCourse(nextIndex);
+                startAutoRotation();
+            }, 5000);
+        }
+
+        // Обработка клавиатуры
+        document.addEventListener('keydown', function(event) {
+            if (event.keyCode >= 49 && event.keyCode <= 53) { // 1-5
+                goToCourse(event.keyCode - 49);
+            } else if (event.keyCode === 37) { // Left arrow
+                const prevIndex = (currentCourse - 1 + courses.length) % courses.length;
+                goToCourse(prevIndex);
+            } else if (event.keyCode === 39) { // Right arrow
+                const nextIndex = (currentCourse + 1) % courses.length;
+                goToCourse(nextIndex);
+            } else if (event.keyCode === 32) { // Space
+                document.getElementById('courseLink').click();
+            }
+        });
+
+        // Навигация по страницам
+        function goToPage(page) {
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Здесь можно добавить логику перехода на другие страницы
+            switch(page) {
+                case 'personal':
+                    window.location.href = 'personal.html';
+                    break;
+                case 'tests':
+                    window.location.href = 'tests.html';
+                    break;
+                default:
+                    // Остаемся на главной
+                    break;
+            }
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            initSVG();
+            updateCourseInfo(0);
+            startAutoRotation();
+            
+            // Добавляем эффекты для карточек курсов
+            document.querySelectorAll('.course-card').forEach((card, index) => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Анимация появления элементов
+            anime({
+                targets: '.fade-in',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                scale: [0.95, 1],
+                duration: 800,
+                delay: anime.stagger(200),
+                easing: 'easeOutQuad'
+            });
+            
+            // Анимация scan-line
+            document.querySelectorAll('.scan-line').forEach(line => {
+                anime({
+                    targets: line,
+                    backgroundPosition: ['0% 0%', '100% 0%'],
+                    duration: 2000,
+                    loop: true,
+                    easing: 'linear'
+                });
+            });
+            
+            // Copper sparks animation
+            document.querySelectorAll('.copper-spark').forEach(spark => {
+                anime({
+                    targets: spark,
+                    translateX: () => anime.random(-20, 20),
+                    translateY: () => anime.random(-20, 20),
+                    scale: [0.5, 1.5, 0.5],
+                    opacity: [0, 1, 0],
+                    duration: 3000,
+                    delay: anime.random(0, 2000),
+                    loop: true,
+                    easing: 'easeInOutSine'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

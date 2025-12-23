@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СБИС - Личный кабинет</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --text-color: #334155;
+            --border-color: #e2e8f0;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism эффекты */
+        .glass-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Header */
+        .header {
+            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-30px, -30px) rotate(360deg); }
+        }
+
+        .header__title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header__tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .profile-status {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, var(--warning-color), #fbbf24);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        /* Edit Button */
+        .edit-btn {
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            -webkit-transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .edit-btn:hover {
+            -webkit-transform: translateY(-2px);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-card {
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .card-title i {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+
+        /* Progress Bars */
+        .progress-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 4px;
+            transition: width 1s ease;
+            -webkit-transition: width 1s ease;
+        }
+
+        /* Courses List */
+        .courses-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .course-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            background: var(--light-color);
+            transition: all 0.3s ease;
+            -webkit-transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-item:hover {
+            -webkit-transform: translateX(5px);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .course-info {
+            flex: 1;
+        }
+
+        .course-title {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .course-progress {
+            font-size: 0.85rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        /* Badges */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 1rem;
+        }
+
+        .badge-item {
+            text-align: center;
+        }
+
+        .badge-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-color), #34d399);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Recent Activity */
+        .activity-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .activity-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+        }
+
+        .activity-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+
+        .activity-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 2px solid white;
+        }
+
+        .activity-time {
+            font-size: 0.85rem;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-bottom: 0.3rem;
+        }
+
+        .activity-text {
+            font-weight: 500;
+        }
+
+        /* Stats Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            background: white;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            -webkit-transition: all 0.3s ease;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            -webkit-transform: translateY(-2px);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            color: var(--text-color);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            -webkit-transition: all 0.3s ease;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-color);
+            color: white;
+            -webkit-transform: translateY(-2px);
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            -webkit-transition: all 0.3s ease;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Animations */
+        @-webkit-keyframes fadeIn {
+            from {
+                opacity: 0;
+                -webkit-transform: translateY(20px);
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                -webkit-transform: translateY(0);
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                -webkit-transform: translateY(20px);
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                -webkit-transform: translateY(0);
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            -webkit-animation: fadeIn 0.6s ease forwards;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header__title {
+                font-size: 2rem;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-stats {
+                justify-content: center;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--secondary-color), var(--primary-color));
+        }
+
+        /* Custom scrollbar for Firefox */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-color) var(--light-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="main-container">
+            <div class="header__title">Личный кабинет</div>
+            <div class="header__tagline">Ваше обучение в СБИС</div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" onclick="window.location.href='index.html'">
+                <i class="bi bi-house"></i>Главная
+            </button>
+            <button class="nav-btn active">
+                <i class="bi bi-person-circle"></i>Личный кабинет
+            </button>
+            <button class="nav-btn" onclick="window.location.href='courses.html'">
+                <i class="bi bi-book"></i>Мои курсы
+            </button>
+            <button class="nav-btn" onclick="window.location.href='tests.html'">
+                <i class="bi bi-question-circle"></i>Тестирование
+            </button>
+        </div>
+
+        <!-- Profile Header -->
+        <div class="profile-header glass-card fade-in">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" 
+                 alt="Аватар" class="profile-avatar">
+            
+            <div class="profile-info">
+                <h1 class="profile-name">Иван Петров</h1>
+                <div class="profile-status">PRO Статус</div>
+                <p style="color: #64748b; margin-bottom: 1rem; max-width: 600px;">
+                    Senior Developer в СБИС. Завершено 12 курсов, средний балл: 96%
+                </p>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Курсов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">145</div>
+                        <div class="stat-label">Часов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">96%</div>
+                        <div class="stat-label">Успеваемость</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Достижения</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="edit-btn" onclick="openEditModal()" title="Редактировать профиль">
+                <i class="bi bi-pencil"></i>Редактировать
+            </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-cards">
+            <div class="glass-card stat-card fade-in">
+                <i class="bi bi-clock-history"></i>
+                <div class="stat-value">24ч 30м</div>
+                <div class="stat-label">Время обучения</div>
+            </div>
+            
+            <div class="glass-card stat-card fade-in">
+                <i class="bi bi-check-circle"></i>
+                <div class="stat-value">85%</div>
+                <div class="stat-label">Завершено</div>
+            </div>
+            
+            <div class="glass-card stat-card fade-in">
+                <i class="bi bi-trophy"></i>
+                <div class="stat-value">3</div>
+                <div class="stat-label">Трофея</div>
+            </div>
+            
+            <div class="glass-card stat-card fade-in">
+                <i class="bi bi-calendar-check"></i>
+                <div class="stat-value">42</div>
+                <div class="stat-label">Дней подряд</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Progress -->
+            <div class="glass-card dashboard-card fade-in">
+                <div class="card-title">
+                    <i class="bi bi-graph-up"></i>
+                    <span>Прогресс обучения</span>
+                </div>
+                
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Электронная подпись</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 95%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Первичные документы</span>
+                        <span>78%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>CRM система</span>
+                        <span>62%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 62%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Финансовый учет</span>
+                        <span>45%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Courses -->
+            <div class="glass-card dashboard-card fade-in">
+                <div class="card-title">
+                    <i class="bi bi-book"></i>
+                    <span>Текущие курсы</span>
+                </div>
+                
+                <div class="courses-list">
+                    <div class="course-item" onclick="goToCourse(0)">
+                        <div class="course-icon" style="background: linear-gradient(135deg, #2563eb, #3b82f6);">
+                            <i class="bi bi-pencil-square"></i>
+                        </div>
+                        <div class="course-info">
+                            <div class="course-title">Электронная подпись</div>
+                            <div class="course-progress">95% завершено · 3.8ч осталось</div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" onclick="goToCourse(1)">
+                        <div class="course-icon" style="background: linear-gradient(135deg, #7c3aed, #8b5cf6);">
+                            <i class="bi bi-file-text"></i>
+                        </div>
+                        <div class="course-info">
+                            <div class="course-title">Первичные документы</div>
+                            <div class="course-progress">78% завершено · 1.5ч осталось</div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" onclick="goToCourse(2)">
+                        <div class="course-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="course-info">
+                            <div class="course-title">CRM система</div>
+                            <div class="course-progress">62% завершено · 3ч осталось</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="glass-card dashboard-card fade-in">
+                <div class="card-title">
+                    <i class="bi bi-award"></i>
+                    <span>Достижения</span>
+                </div>
+                
+                <div class="badges-grid">
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <div class="badge-name">Первый курс</div>
+                    </div>
+                    
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="bi bi-lightning-fill"></i>
+                        </div>
+                        <div class="badge-name">Скорость</div>
+                    </div>
+                    
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div class="badge-name">Перфекционист</div>
+                    </div>
+                    
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="bi bi-trophy-fill"></i>
+                        </div>
+                        <div class="badge-name">Победитель</div>
+                    </div>
+                    
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="bi bi-calendar-fill"></i>
+                        </div>
+                        <div class="badge-name">30 дней</div>
+                    </div>
+                    
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="bi bi-clock-fill"></i>
+                        </div>
+                        <div class="badge-name">100 часов</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="glass-card dashboard-card fade-in">
+                <div class="card-title">
+                    <i class="bi bi-clock-history"></i>
+                    <span>Последняя активность</span>
+                </div>
+                
+                <div class="activity-timeline">
+                    <div class="activity-item">
+                        <div class="activity-time">Сегодня, 14:30</div>
+                        <div class="activity-text">Завершил тест "Электронная подпись" - 98%</div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-time">Вчера, 18:15</div>
+                        <div class="activity-text">Начал курс "Финансовый учет"</div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-time">2 дня назад</div>
+                        <div class="activity-text">Получено достижение "Перфекционист"</div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-time">3 дня назад</div>
+                        <div class="activity-text">Завершил модуль "CRM система"</div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-time">5 дней назад</div>
+                        <div class="activity-text">Обновлен PRO статус</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="glass-card dashboard-card fade-in" style="margin-top: 2rem; padding: 2rem;">
+            <div class="card-title">
+                <i class="bi bi-lightbulb"></i>
+                <span>Рекомендации для вас</span>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+                <div style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1)); padding: 1.5rem; border-radius: 15px;">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--dark-color);">Повысить уровень</h4>
+                    <p style="color: var(--text-color); font-size: 0.9rem;">Пройдите продвинутые курсы по финансам для карьерного роста</p>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.1)); padding: 1.5rem; border-radius: 15px;">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--dark-color);">Новые курсы</h4>
+                    <p style="color: var(--text-color); font-size: 0.9rem;">Доступны 3 новых курса по автоматизации бизнеса</p>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(251, 191, 36, 0.1)); padding: 1.5rem; border-radius: 15px;">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--dark-color);">Сообщество</h4>
+                    <p style="color: var(--text-color); font-size: 0.9rem;">Присоединяйтесь к обсуждениям экспертов</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2024 СБИС Корпоративные курсы. Все права защищены.</p>
+        <p style="color: #64748b; margin: 0.5rem 0;">Личный кабинет сотрудника</p>
+        
+        <div class="social-icons">
+            <a href="#" class="social-icon" title="Помощь">
+                <i class="bi bi-question-circle"></i>
+            </a>
+            <a href="#" class="social-icon" title="Настройки">
+                <i class="bi bi-gear"></i>
+            </a>
+            <a href="#" class="social-icon" title="Уведомления">
+                <i class="bi bi-bell"></i>
+            </a>
+            <a href="#" class="social-icon" title="Выйти">
+                <i class="bi bi-box-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeEditModal()">&times;</button>
+            
+            <h2 style="margin-bottom: 1.5rem; color: var(--dark-color);">Редактировать профиль</h2>
+            
+            <div class="form-group">
+                <label class="form-label">Имя</label>
+                <input type="text" class="form-input" value="Иван">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Фамилия</label>
+                <input type="text" class="form-input" value="Петров">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Должность</label>
+                <input type="text" class="form-input" value="Senior Developer">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" value="ivan.petrov@sbis.ru">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">О себе</label>
+                <textarea class="form-input" rows="4">Senior Developer в СБИС. Специализируюсь на backend разработке и архитектуре систем. Активно изучаю новые технологии и подходы.</textarea>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button class="edit-btn" style="flex: 1;" onclick="saveProfile()">
+                    <i class="bi bi-check-circle"></i>Сохранить
+                </button>
+                <button class="edit-btn" style="flex: 1; background: linear-gradient(135deg, var(--danger-color), #f87171);" onclick="closeEditModal()">
+                    <i class="bi bi-x-circle"></i>Отмена
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function openEditModal() {
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        function saveProfile() {
+            // Здесь будет код для сохранения профиля
+            alert('Профиль сохранен!');
+            closeEditModal();
+        }
+
+        // Navigation
+        function goToCourse(index) {
+            const courses = ['course1.html', 'course2.html', 'course3.html'];
+            window.location.href = courses[index] || 'courses.html';
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate progress bars
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+
+            // Close modal on overlay click
+            document.getElementById('editModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeEditModal();
+                }
+            });
+
+            // Add hover effects
+            const cards = document.querySelectorAll('.dashboard-card, .stat-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeEditModal();
+            }
+        });
+    </script>
+</body>
+</html>

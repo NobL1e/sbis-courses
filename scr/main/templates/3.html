@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <title>SHOW</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000;
+            font-family: "Press Start 2P", cursive;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            image-rendering: pixelated;
+            touch-action: manipulation;
+        }
+
+        #loginScreen {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #0f172a, #1e3a8a);
+            color: white;
+            transition: opacity 1s ease-in-out;
+            z-index: 10;
+            padding: 1rem;
+            box-sizing: border-box;
+            overflow: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #loginCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9;
+        }
+
+        #vignette {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 10vw 3vw #000;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.3;
+        }
+
+        #scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0) 50%,
+                rgba(0, 0, 0, 0.2) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 6;
+            opacity: 0.6;
+        }
+
+        .retro-border {
+            border: 8px solid #0ea5e9;
+            border-image: repeating-linear-gradient(
+                    45deg,
+                    #0ea5e9,
+                    #22d3ee 10px,
+                    #0ea5e9 20px
+                )
+                8;
+            box-shadow: 0 0 0 4px #0369a1, 0 0 0 12px #0ea5e9,
+                0 0 20px rgba(14, 165, 233, 0.5), inset 0 0 20px rgba(14, 165, 233, 0.2);
+            position: relative;
+        }
+
+        .retro-border::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            background: linear-gradient(
+                45deg,
+                transparent 45%,
+                #22d3ee 50%,
+                transparent 55%
+            );
+            background-size: 20px 20px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .retro-title {
+            background: linear-gradient(to bottom, #0ea5e9, #0369a1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            text-transform: uppercase;
+            white-space: nowrap;
+            font-size: clamp(1.2rem, 4.5vw, 3rem);
+            line-height: 1.2;
+        }
+
+        .retro-title::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            color: rgba(255, 255, 255, 0.3);
+            z-index: -1;
+        }
+
+        .retro-button {
+            background: linear-gradient(to bottom, #22d3ee, #0ea5e9);
+            border: 4px solid #0369a1;
+            box-shadow: 0 4px 0 #0369a1, 0 8px 0 #0c4a6e, 0 0 10px rgba(14, 165, 233, 0.5);
+            position: relative;
+            overflow: hidden;
+            min-height: 50px;
+            min-width: 200px;
+            font-size: clamp(0.8rem, 3vw, 1.1rem);
+            padding: clamp(12px, 3vw, 16px) clamp(20px, 5vw, 40px);
+            cursor: pointer;
+            -webkit-tap-highlight-color: rgba(14, 165, 233, 0.3);
+            touch-action: manipulation;
+            color: #0c4a6e;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .retro-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #0369a1, 0 10px 0 #0c4a6e, 0 0 15px rgba(14, 165, 233, 0.7);
+        }
+
+        .retro-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #0369a1, 0 4px 0 #0c4a6e, 0 0 5px rgba(14, 165, 233, 0.5);
+        }
+
+        .retro-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            animation: button-shine 3s infinite;
+        }
+
+        @keyframes button-shine {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .input-field {
+            background: rgba(6, 28, 48, 0.8);
+            border: 4px solid #0ea5e9;
+            color: #bae6fd;
+            font-family: "Press Start 2P", cursive;
+            font-size: 0.9rem;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 10px rgba(14, 165, 233, 0.5),
+                        0 0 10px rgba(14, 165, 233, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #22d3ee;
+            box-shadow: inset 0 0 15px rgba(14, 165, 233, 0.7),
+                        0 0 20px rgba(14, 165, 233, 0.5);
+        }
+
+        .input-field::placeholder {
+            color: #38bdf8;
+            opacity: 0.7;
+        }
+
+        .input-container {
+            position: relative;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .input-label {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: linear-gradient(to bottom, #0f172a, #1e3a8a);
+            padding: 0 10px;
+            color: #22d3ee;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.8rem;
+            margin-top: -15px;
+            margin-bottom: 15px;
+            text-align: center;
+            min-height: 20px;
+            text-shadow: 0 0 5px rgba(255, 107, 107, 0.7);
+        }
+
+        .loading-dots {
+            display: inline-block;
+            width: 80px;
+            text-align: left;
+        }
+
+        .loading-dots::after {
+            content: "...";
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% {
+                content: ".";
+            }
+            40% {
+                content: "..";
+            }
+            60%, 100% {
+                content: "...";
+            }
+        }
+
+        .success-message {
+            color: #4ade80;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px rgba(74, 222, 128, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @supports (-webkit-touch-callout: none) {
+            #loginScreen {
+                min-height: -webkit-fill-available;
+            }
+            .retro-button {
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .retro-button {
+                min-height: 50px;
+                padding: 10px 16px;
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .retro-button {
+                min-height: 60px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loginScreen" class="w-full h-full relative">
+        <canvas id="loginCanvas"></canvas>
+        <div id="vignette"></div>
+        <div id="scanlines"></div>
+
+        <div class="retro-border text-center p-6 md:p-8 rounded-lg bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900 max-w-[90%] md:max-w-md relative">
+            <div class="absolute top-2 left-2 w-4 h-4 bg-cyan-400 opacity-80"></div>
+            <div class="absolute top-2 right-2 w-4 h-4 bg-cyan-400 opacity-80"></div>
+            <div class="absolute bottom-2 left-2 w-4 h-4 bg-cyan-400 opacity-80"></div>
+            <div class="absolute bottom-2 right-2 w-4 h-4 bg-cyan-400 opacity-80"></div>
+
+            <div class="mb-6 md:mb-8">
+                <h1 class="retro-title font-bold tracking-wider mb-2 overflow-visible whitespace-nowrap" data-text="SHOW">
+                    SBIS
+                </h1>
+                <p class="text-xs md:text-base text-cyan-300 mb-3 tracking-widest">▼ ТЕРМИНАЛ ДОСТУПА ▼</p>
+                <div class="h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent mb-4"></div>
+                <p class="text-sm text-cyan-200 mb-2">ТРЕБУЕТСЯ АВТОРИЗАЦИЯ СИСТЕМЫ</p>
+            </div>
+
+            <form id="loginForm" class="mb-6">
+                <div class="input-container">
+                    <div class="input-label">ИМЯ ПОЛЬЗОВАТЕЛЯ</div>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        class="input-field" 
+                        placeholder="ВВЕДИТЕ ИМЯ ПОЛЬЗОВАТЕЛЯ"
+                        required
+                    >
+                </div>
+
+                <div class="input-container">
+                    <div class="input-label">ПАРОЛЬ</div>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="input-field" 
+                        placeholder="ВВЕДИТЕ ПАРОЛЬ"
+                        required
+                    >
+                </div>
+
+                <div id="errorMessage" class="error-message"></div>
+                <div id="successMessage" class="success-message"></div>
+
+                <div class="flex items-center justify-between mb-4">
+                    <label class="flex items-center text-cyan-300 text-sm">
+                        <input type="checkbox" id="remember" class="mr-2">
+                        ЗАПОМНИТЬ МЕНЯ
+                    </label>
+                    <a href="#" class="text-cyan-400 text-sm hover:text-cyan-200 transition-colors">
+                        ЗАБЫЛИ ПАРОЛЬ?
+                    </a>
+                </div>
+
+                <button type="submit" id="loginButton" class="retro-button text-slate-900 font-bold rounded uppercase tracking-widest w-full mx-auto block mb-4">
+                    ВОЙТИ
+                </button>
+
+                <div class="text-center text-slate-400 text-sm">
+                    НОВЫЙ ПОЛЬЗОВАТЕЛЬ? <a href="#" class="text-cyan-400 hover:text-cyan-200 transition-colors">РЕГИСТРАЦИЯ</a>
+                </div>
+            </form>
+
+            <div class="text-xs text-slate-400 opacity-80 mt-6">
+                <div class="flex justify-between mb-2 flex-wrap">
+                </div>
+                <div class="h-px bg-gradient-to-r from-transparent via-cyan-600 to-transparent mb-2"></div>
+                <div class="text-center mt-2">ВВЕДИТЕ ДАННЫЕ ДЛЯ ПРОДОЛЖЕНИЯ</div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" preload="auto" crossorigin="anonymous">
+        <source src="https://cdn1.suno.ai/c0533da5-1967-405c-bf0f-8b7e5375a3d6.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const loginCanvas = document.getElementById('loginCanvas');
+        const loginButton = document.getElementById('loginButton');
+        const loginForm = document.getElementById('loginForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+        class LoginSnowflake {
+            constructor(ctx) {
+                this.ctx = ctx;
+                this.x = Math.random() * ctx.canvas.width;
+                this.y = Math.random() * ctx.canvas.height - ctx.canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speed = Math.random() * 1 + 0.5;
+                this.wind = Math.random() * 0.5 - 0.25;
+                this.rotation = 0;
+                this.rotationSpeed = Math.random() * 0.02 - 0.01;
+                this.arms = 6;
+                this.armLength = this.size * 2;
+                this.branchDepth = 2;
+            }
+
+            update() {
+                this.y += this.speed;
+                this.x += this.wind + Math.sin(this.y * 0.01) * 0.1;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > this.ctx.canvas.height) {
+                    this.y = -10;
+                    this.x = Math.random() * this.ctx.canvas.width;
+                }
+            }
+
+            draw() {
+                this.ctx.save();
+                this.ctx.translate(this.x, this.y);
+                this.ctx.rotate(this.rotation);
+
+                this.ctx.strokeStyle = "#ffffff";
+                this.ctx.fillStyle = "#ffffff";
+                this.ctx.lineWidth = 1;
+                this.ctx.shadowColor = "#bae6fd";
+                this.ctx.shadowBlur = 3;
+
+                for (let i = 0; i < this.arms; i++) {
+                    const angle = (i * 2 * Math.PI) / this.arms;
+
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(0, 0);
+
+                    const endX = Math.cos(angle) * this.armLength;
+                    const endY = Math.sin(angle) * this.armLength;
+                    this.ctx.lineTo(endX, endY);
+
+                    for (let j = 1; j <= this.branchDepth; j++) {
+                        const branchPointX = (endX * j) / (this.branchDepth + 1);
+                        const branchPointY = (endY * j) / (this.branchDepth + 1);
+
+                        const branchAngle1 = angle + Math.PI / 4;
+                        const branchAngle2 = angle - Math.PI / 4;
+                        const branchLength = this.armLength * 0.4;
+
+                        this.ctx.moveTo(branchPointX, branchPointY);
+                        this.ctx.lineTo(
+                            branchPointX + Math.cos(branchAngle1) * branchLength,
+                            branchPointY + Math.sin(branchAngle1) * branchLength
+                        );
+
+                        this.ctx.moveTo(branchPointX, branchPointY);
+                        this.ctx.lineTo(
+                            branchPointX + Math.cos(branchAngle2) * branchLength,
+                            branchPointY + Math.sin(branchAngle2) * branchLength
+                        );
+                    }
+
+                    this.ctx.stroke();
+                }
+
+                this.ctx.beginPath();
+                this.ctx.arc(0, 0, this.size * 0.3, 0, Math.PI * 2);
+                this.ctx.fill();
+
+                this.ctx.restore();
+            }
+        }
+
+        let snowAnimationId = null;
+        const snowflakes = [];
+
+        function initSnow() {
+            const ctx = loginCanvas.getContext('2d');
+            if (!ctx) return;
+
+            loginCanvas.width = window.innerWidth;
+            loginCanvas.height = window.innerHeight;
+
+            const count = isMobile ? 30 : 60;
+
+            for (let i = 0; i < count; i++) {
+                snowflakes.push(new LoginSnowflake(ctx));
+            }
+
+            function animateSnow() {
+                ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+                ctx.fillStyle = "rgba(15, 23, 42, 0.2)";
+                ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+                for (const flake of snowflakes) {
+                    flake.update();
+                    flake.draw();
+                }
+
+                snowAnimationId = requestAnimationFrame(animateSnow);
+            }
+
+            if (snowAnimationId) {
+                cancelAnimationFrame(snowAnimationId);
+            }
+            animateSnow();
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            successMessage.textContent = '';
+            
+            // Добавляем вибрацию на мобильных устройствах
+            if (isMobile && navigator.vibrate) {
+                navigator.vibrate(200);
+            }
+            
+            // Анимация ошибки
+            errorMessage.style.animation = 'none';
+            setTimeout(() => {
+                errorMessage.style.animation = 'pulse 0.5s';
+            }, 10);
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            errorMessage.textContent = '';
+        }
+
+        function simulateLogin(username, password) {
+            // Здесь будет реальная логика авторизации
+            // Пока что симуляция с задержкой
+            
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    // Демо-логика: любой пароль длиннее 4 символов считается валидным
+                    if (username.trim() && password.trim() && password.length >= 4) {
+                        resolve({ success: true, message: 'АВТОРИЗАЦИЯ УСПЕШНА' });
+                    } else {
+                        reject({ success: false, message: 'НЕВЕРНЫЕ ДАННЫЕ' });
+                    }
+                }, 1500);
+            });
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+
+            if (!username || !password) {
+                showError('ВСЕ ПОЛЯ ОБЯЗАТЕЛЬНЫ ДЛЯ ЗАПОЛНЕНИЯ');
+                return;
+            }
+
+            // Блокируем кнопку и показываем загрузку
+            loginButton.disabled = true;
+            loginButton.innerHTML = 'АВТОРИЗАЦИЯ<span class="loading-dots"></span>';
+
+            try {
+                const result = await simulateLogin(username, password);
+                
+                showSuccess(result.message);
+                
+                // Добавляем звуковой эффект успеха
+                if (audioPlayer) {
+                    audioPlayer.currentTime = 0;
+                    audioPlayer.play().catch(e => console.log("Ошибка воспроизведения звука:", e));
+                }
+                
+                // Перенаправление или дальнейшие действия
+                setTimeout(() => {
+                    // Здесь будет редирект на основное приложение
+                    alert(`Добро пожаловать, ${username}! Перенаправление в основное приложение...`);
+                    // window.location.href = '/main-app';
+                }, 2000);
+                
+            } catch (error) {
+                showError(error.message);
+                
+                // Разблокируем кнопку
+                loginButton.disabled = false;
+                loginButton.innerHTML = 'ВОЙТИ';
+            }
+        }
+
+        function onResize() {
+            if (loginCanvas) {
+                loginCanvas.width = window.innerWidth;
+                loginCanvas.height = window.innerHeight;
+            }
+        }
+
+        function init() {
+            initSnow();
+            
+            loginForm.addEventListener('submit', handleLogin);
+            window.addEventListener('resize', onResize);
+            
+            // Автофокус на поле username
+            document.getElementById('username').focus();
+            
+            // Добавляем звуковой эффект при клике на поля ввода
+            const inputs = document.querySelectorAll('.input-field');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    if (audioPlayer) {
+                        audioPlayer.currentTime = 0;
+                        audioPlayer.volume = 0.3;
+                        audioPlayer.play().catch(e => console.log("Ошибка воспроизведения звука:", e));
+                    }
+                });
+            });
+        }
+
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
